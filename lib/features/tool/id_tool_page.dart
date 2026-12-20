@@ -57,7 +57,11 @@ class _IdToolPage extends State<IdToolPage> with SingleTickerProviderStateMixin 
       });
 
       final dio = Dio();
-      final response = await dio.post(ApiConstant.API_ID, data: {'id': text});
+      final response = await dio.post(
+        '${ApiConstant.BASE_URL}${ApiConstant.API_ID}',
+        data: {'id': text},
+        options: Options(headers: {'tenant-id': ApiConstant.TENANT_ID}),
+      );
       final idBeanEntity = IdCardBeanEntity.fromJson(response.data);
       if (idBeanEntity.data == null) {
         _showSnack('查询失败!');

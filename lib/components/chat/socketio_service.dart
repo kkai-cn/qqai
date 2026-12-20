@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_chat_core/flutter_chat_core.dart';
+import 'package:qqai/constant/api_constant.dart';
 import 'package:qqai/features/chat/data/chat_message_mapper.dart';
 import 'package:qqai/features/chat/data/models/chat_models.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
@@ -67,9 +68,10 @@ class SocketioService {
   void _connectSocket() {
     try {
       _updateStatus(WebSocketStatus.connecting);
-      var builder = io.OptionBuilder().setPath('/socket.io').setTransports([
-        'websocket',
-      ]);
+      var builder = io.OptionBuilder()
+          .setPath('/socket.io')
+          .setTransports(['websocket'])
+          .setExtraHeaders({'tenant-id': ApiConstant.TENANT_ID});
       if (token != null && token!.isNotEmpty) {
         builder = builder.setQuery({'token': token});
       }

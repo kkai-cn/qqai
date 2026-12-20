@@ -77,6 +77,7 @@ class GlobalChatSocketService {
           .setPath('/socket.io')
           .setTransports(['websocket'])
           .setQuery({'token': token})
+          .setExtraHeaders({'tenant-id': ApiConstant.TENANT_ID})
           .build(),
     );
     _socket = socket;

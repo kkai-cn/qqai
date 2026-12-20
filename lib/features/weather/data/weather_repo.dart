@@ -14,6 +14,7 @@ class WeatherRepo {
     headers: {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
+      'tenant-id': ApiConstant.TENANT_ID,
     },
   ));
 

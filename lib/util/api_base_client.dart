@@ -123,6 +123,7 @@ class ApiBaseClient {
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
+          'tenant-id': ApiConstant.TENANT_ID,
         },
       ),
     );
@@ -148,6 +149,7 @@ class ApiBaseClient {
           if (options.data is FormData) {
             options.headers.remove(Headers.contentTypeHeader);
           }
+          options.headers['tenant-id'] = ApiConstant.TENANT_ID;
           // 每次请求都添加最新的 Authorization 头
           if (_authorization != null) {
             options.headers['Authorization'] = _authorization;
@@ -224,6 +226,7 @@ class ApiBaseClient {
   static Future<Response<dynamic>> _retry(RequestOptions requestOptions) async {
     // 复制请求头并确保使用最新的 Authorization
     final headers = Map<String, dynamic>.from(requestOptions.headers);
+    headers['tenant-id'] = ApiConstant.TENANT_ID;
     if (_authorization != null) {
       headers['Authorization'] = _authorization;
     }
@@ -266,6 +269,7 @@ class ApiBaseClient {
       late Response response;
       final mergedHeaders = <String, dynamic>{
         ..._dio.options.headers,
+        'tenant-id': ApiConstant.TENANT_ID,
         if (_authorization != null) 'Authorization': _authorization,
         ...?headers,
       };

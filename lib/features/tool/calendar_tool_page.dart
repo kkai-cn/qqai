@@ -165,10 +165,15 @@ class _CalendarToolPage extends State<CalendarToolPage>
     var month =
         date.month.truncate() > 9 ? date.month : '0' + date.month.toString();
     var day = date.day > 9 ? date.day : '0' + date.day.toString();
-    var url = ApiConstant.DAY_HISTORY_NEWS_URL + '?day=$year$month$day';
+    var url = ApiConstant.BASE_URL +
+        ApiConstant.DAY_HISTORY_NEWS_URL +
+        '?day=$year$month$day';
     final dio = Dio();
     return FutureBuilder(
-      future: dio.get(url),
+      future: dio.get(
+        url,
+        options: Options(headers: {'tenant-id': ApiConstant.TENANT_ID}),
+      ),
       builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           Response response = snapshot.data;
@@ -227,10 +232,14 @@ class _CalendarToolPage extends State<CalendarToolPage>
     var month =
         date.month.truncate() > 9 ? date.month : '0' + date.month.toString();
     var day = date.day > 9 ? date.day : '0' + date.day.toString();
-    var url = ApiConstant.DAYHOT_NEWS_URL + '?date=$year$month$day';
+    var url =
+        ApiConstant.BASE_URL + ApiConstant.DAYHOT_NEWS_URL + '?date=$year$month$day';
     final dio = Dio();
     return FutureBuilder(
-      future: dio.get(url),
+      future: dio.get(
+        url,
+        options: Options(headers: {'tenant-id': ApiConstant.TENANT_ID}),
+      ),
       builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           Response response = snapshot.data;
